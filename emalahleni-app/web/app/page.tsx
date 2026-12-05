@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { createAuthClient } from '@neondatabase/auth';
+import { createAuthClient } from '@neon/auth';
 import { blankForm, type CaseForm, type Readiness } from '../src-link';
 import { requirementsFor } from '../../src/rules';
 import ReviewWorkspace from './review-workspace';

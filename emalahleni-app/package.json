@@ -14,7 +14,7 @@
     "deploy:scanner": "node scripts/deploy.mjs --with-containers"
   },
   "dependencies": {
-    "@neondatabase/auth": "latest",
+    "@neon/auth": "0.8.2",
     "@neondatabase/serverless": "latest",
     "@react-pdf/renderer": "4.9.0",
     "exifr": "7.1.3",

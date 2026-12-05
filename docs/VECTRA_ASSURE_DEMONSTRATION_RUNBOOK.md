@@ -1,6 +1,6 @@
 # Vectra Assure demonstration runbook
 
-Monday, 7 December 2026 · Readiness cutoff Sunday, 6 December, 21:00 SAST (19:00 UTC)
+Monday, 7 December 2026 · Recovery cutoff Sunday, 6 December, 20:00 SAST (18:00 UTC)
 
 ## Presentation mode
 
@@ -18,15 +18,20 @@ The interactive acceptance endpoint is returning HTTP 404. Until the live checkl
 
 ### Fifteen-minute functional sequence
 
-1. **0–3 minutes.** In a clean browser session, sign in as the project officer. Confirm the project card and dashboard, then create a new synthetic reference. Enter fictional names and save a deliberately incomplete draft. Reload and reopen it.
-2. **3–6 minutes.** Choose **Save and open evidence**. Add the marked specimen under the applicable document purpose. Show the recorded malware result. If scanning is unavailable, show the recorded failure or quarantine state and stop the live upload narrative.
-3. **6–9 minutes.** On clean applicant evidence choose **Read applicant ID**. Compare the source against the proposed values and correct or confirm individual fields before saving. Point out blank or rejected proposals and show the saved-form consistency result where available. A filename, scan verdict or OCR result cannot replace human review. Use screenshots from the browser tests only with a visible explanation that their service responses are mocked.
-4. **9–12 minutes.** Open the readiness issues. Add the missing synthetic evidence and rerun readiness. As assessor, verify or reject a clean document and record the reason. As DoHS reviewer, record a supported section decision. Explain the application-level return, final approval and sign-off gap if those controls are unavailable. Do not imply that a section or document decision changes the application’s final outcome.
-5. **12–15 minutes.** Reload the recorded reviews, show the version that they apply to, and reconcile the dashboard with the saved case. Export a draft verification summary or eligible draft evidence pack. Use the offline specimen and report if the live service fails. Describe stored audit events and the gap in the user-facing audit timeline. Use the exception and project assurance handouts as labelled examples.
+| Time | Presenter action | What to say |
+| --- | --- | --- |
+| 0:00–2:00 | Open the Mhlabeni fictional project and dashboard. | Municipal teams need to track incomplete or conflicting applications, link decisions to evidence and see the status across a project. Vectra Assure connects registration, evidence capture, assessment and reporting. |
+| 2:00–5:00 | Use the officer role to start a fresh case. Save the incomplete draft, refresh and reopen it. | A draft preserves entered information and exposes outstanding work. Reference uniqueness prevents an exact duplicate reference. It does not establish whether two applicants are the same person. |
+| 5:00–8:00 | Choose **Save and open evidence**. Upload the marked specimen. On clean evidence use **Read ID details** and review the surname discrepancy and invalid specimen ID. | Malware screening, suggestions and human verification are separate steps. The reviewer can correct or confirm selected fields. An invalid ID stays outstanding. |
+| 8:00–11:00 | Open readiness issues. Have the assessor record a document decision and the DoHS reviewer record a section exception. Show that a form edit makes the earlier review stale. | Authorised roles record separate outcomes and reasons against the reviewed form version. Final application-level return, approval and sign-off remain open delivery items. |
+| 11:00–13:00 | Reopen the case and current decisions. Reconcile the dashboard with the case and export a draft verification PDF. | The draft report carries the rule version and open actions. Use the offline project assurance and exception handouts to discuss future management reports. A user-facing audit timeline and document-access log are still delivery gaps. |
+| 13:00–15:00 | Summarise the controlled pilot proposal and invite questions. | Start with an isolated synthetic project and a small group of officers, assessors and municipal reviewers. Advance only when Auth security, live acceptance, audit access and recovery gates pass. Real beneficiary processing requires separate approvals. |
+
+Open the offline pack’s `START_HERE.html` if the hosted service is unavailable. In offline mode, read the same sequence using the screenshots, specimen and reports. The browser recordings use mocked Auth and application service responses. Show application decisions or dashboard counts only as fixture examples.
 
 ## Synthetic project and rehearsal cases
 
-Use **Mhlabeni Beneficiary Verification and Assurance Programme — Demonstration Project** with project code `SYN-MHLABENI` or equivalent in the isolated acceptance tenant. This is a rehearsal inventory, pending live setup. Use ordinary supported application operations for writes. Avoid seeding statuses that users cannot reach in the application.
+Use **Mhlabeni Beneficiary Verification and Assurance Programme — Demonstration Project** with project code `SYN-MHLABENI` or equivalent in the isolated acceptance tenant. The [fixture catalog](VECTRA_ASSURE_MHLABENI_FIXTURES.json) provides deterministic forms checked against the application schema. Live setup is pending. Use ordinary supported application operations for writes. Avoid seeding statuses that users cannot reach in the application.
 
 | Reference | Scenario |
 | --- | --- |
@@ -65,3 +70,11 @@ For service failure, retain the deployment ID and fixed error codes. Freeze writ
 | Synthetic beneficiary verification preview PDF | Preview exported by the application from an unsaved synthetic form. |
 | Fictional identity specimen PDF | Use to explain document handling. Its identity number is deliberately invalid. |
 | Sample project assurance and exception PDFs | Offline handouts based on the runbook scenarios. |
+
+## One physical iPhone Safari rehearsal
+
+Run once after the hosted checklist passes. Use a supported iPhone in a new Safari private tab.
+
+1. Open the acceptance Worker and sign in as the synthetic officer. Confirm the dashboard, then create and reopen a fresh synthetic draft after a hard refresh.
+2. Upload the supplied fictional specimen from Files and exercise camera capture only if the application offers it. Confirm reviewer handoff, evidence preview and PDF download into Files.
+3. Sign out, refresh and confirm protected data is inaccessible. Report the iOS version, which steps passed, and any visible error code. Keep passwords, OTPs and beneficiary data out of screenshots and messages.
