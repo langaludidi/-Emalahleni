@@ -1,10 +1,10 @@
 # Vectra Assure demonstration runbook
 
-Monday, 7 December 2026 · Recovery cutoff Sunday, 6 December, 20:00 SAST (18:00 UTC)
+Monday, 7 December 2026 · Recovery cutoff Sunday, 6 December, 21:00 SAST (19:00 UTC)
 
 ## Presentation mode
 
-The interactive acceptance endpoint is returning HTTP 404. Until the live checklist below passes, use the offline presentation sequence. Present browser screenshots as synthetic or mocked test evidence, and label the sample verification summary as a draft generated from an offline synthetic snapshot. Vectra Assure does not grant final submission approval under the current provisional rules.
+The interactive acceptance endpoint returns HTTP 404 with Cloudflare error 1042. Keep the live demonstration at NO-GO until the hosted checklist passes. Until the live checklist below passes, use the offline presentation sequence. Present browser screenshots as synthetic or mocked test evidence, and label the sample verification summary as a draft generated from an offline synthetic snapshot. Vectra Assure does not grant final submission approval under the current provisional rules.
 
 ### Five-minute executive sequence
 
@@ -78,3 +78,17 @@ Run once after the hosted checklist passes. Use a supported iPhone in a new Safa
 1. Open the acceptance Worker and sign in as the synthetic officer. Confirm the dashboard, then create and reopen a fresh synthetic draft after a hard refresh.
 2. Upload the supplied fictional specimen from Files and exercise camera capture only if the application offers it. Confirm reviewer handoff, evidence preview and PDF download into Files.
 3. Sign out, refresh and confirm protected data is inaccessible. Report the iOS version, which steps passed, and any visible error code. Keep passwords, OTPs and beneficiary data out of screenshots and messages.
+
+## Final-day checkpoints
+
+| SAST | Control point | Recorded evidence or disposition |
+| --- | --- | --- |
+| 03:00 | Cloudflare and Neon access | No scoped Cloudflare identity in this runtime. Isolated Neon Auth had zero verified synthetic identities. |
+| 07:00 | Endpoint decision | Four public routes returned 404/1042 on the last probe. Escalate Worker and route ownership. |
+| 10:00 | Auth and critical dependency | Patched application SDK and zero production audit findings. Hosted sign-in and managed Auth version unverified. |
+| 13:00 | Assurance lifecycle | Local fixture evidence available. Live lifecycle blocked. Final application approval remains out of the demonstrated scope. |
+| 16:00 | Scanner, reporting and security | Scanner CI and Chromium/WebKit fixtures passed. Physical camera, hosted R2 and live reconciliation remain open. |
+| 19:00 | Rehearsal | Use the offline presenter and local files. Play the labelled recording and open the preview PDF before presenting. |
+| 21:00 | Acceptance and freeze | Retain the validated application tree on draft PR #15. Use the offline GO decision if the hosted gates are still open. |
+
+This is the checkpoint evidence snapshot. The listed times are deadlines, rather than assertions that a check ran at that time.

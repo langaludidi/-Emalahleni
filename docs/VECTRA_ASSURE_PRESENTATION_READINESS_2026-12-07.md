@@ -1,8 +1,8 @@
 # Vectra Assure presentation readiness
 
-The presentation is on **7 December 2026**. The readiness cutoff is **6 December 2026 at 20:00 SAST (18:00 UTC)**.
+The presentation is on **7 December 2026**. The readiness cutoff is **6 December 2026 at 21:00 SAST (19:00 UTC)**.
 
-The acceptance environment returned **HTTP 404** at root, health and both storage probes as checked on 5 December UTC. The health response included Cloudflare error 1042. No deployed commit or Worker deployment ID was verified. [Cloudflare error reference](https://developers.cloudflare.com/workers/observability/errors/)
+The acceptance environment returned **HTTP 404** at root, health and both storage probes at the 6 December SAST readiness review. All four responses included Cloudflare error 1042. No deployed commit or Worker deployment ID was verified. [Cloudflare error reference](https://developers.cloudflare.com/workers/observability/errors/)
 
 ## Release decision
 
@@ -25,7 +25,7 @@ The acceptance environment returned **HTTP 404** at root, health and both storag
 
 - Fixed three missing Cloudflare Rate Limit bindings that would fail closed with HTTP 503 on acceptance API routes. Kept all initial case, upload and OCR flags disabled and added preflight checks for namespace separation and configured limits. This fixes a configuration defect distinct from the still-observed HTTP 404.
 - Added direct Worker tests for anonymous and expired signed sessions against case reads/writes, department reviews, exports and document operations. Tested the actual token verifier using ephemeral keys.
-- Preserved the earlier Next.js and direct Zod fixes. Replaced the retired `@neondatabase/auth@0.5.0-beta` import with the supported Neon SDK `@neon/auth@0.8.2`. The lockfile now resolves Better Auth 1.7.29. The two reported account-takeover advisories list 1.7.7 as the fix. The production-only audit returned zero findings. The all-dependency audit still reports three high and one moderate finding in the Wrangler development chain. [OAuth Proxy advisory](https://github.com/advisories/GHSA-r4xp-prcw-77qf) · [Magic Link advisory](https://github.com/advisories/GHSA-965c-763c-88jm)
+- Preserved the earlier Next.js and direct Zod fixes. Replaced the retired `@neondatabase/auth@0.5.0-beta` import with the supported Neon SDK `@neon/auth@0.8.2`. The lockfile now resolves Better Auth 1.7.29. The affected path was `@neondatabase/auth@0.5.0-beta → better-auth@1.6.23`. CVE-2026-114607 requires Magic Link plus social or Generic OAuth. The separate OAuth Proxy advisory requires that plugin. The app uses the Neon browser SDK and validates tokens at the Worker. Neon hosts the Auth server, so reachability of its OAuth Proxy code is unverified. Both advisories identify 1.7.7 as patched. The production-only audit returned zero findings. The all-dependency audit still reports three high and one moderate finding in the Wrangler development chain. [OAuth Proxy advisory](https://github.com/advisories/GHSA-r4xp-prcw-77qf) · [Magic Link advisory](https://github.com/advisories/GHSA-965c-763c-88jm)
 - Read the isolated branch's managed Auth configuration and verified its JWKS returned HTTP 200 with Ed25519 keys. The sole explicit trusted origin is the acceptance Worker. I disabled localhost origins on that isolated branch and confirmed the change through a fresh read. The application invokes password, OTP verification and account recovery through the vendor SDK. Magic Link and the OAuth server plugin were disabled at inspection. Google shared social login is configured. Neon’s managed server version and OAuth Proxy configuration remain unverified. The SDK fix and local scan do not certify the managed Auth server. [Neon Auth](https://neon.com/docs/auth)
 - Prepared the executive and detailed runbook, synthetic scenario inventory, specimen PDF, verification preview, labelled offline assurance and exception handouts, and dashboard/scanner/ID review screenshots and screen recordings from the Chromium browser suite.
 
@@ -76,32 +76,34 @@ Matrix reflects source paths and local role checks. Rehearse direct requests in 
 
 ## Acceptance matrix and engineering estimate
 
-**8 of 16 acceptance gates verified (50%).** The gate for the reported critical application dependency was closed by the supported SDK update and the clean runtime audit. Hosted acceptance gates remain open.
+**8 of 16 acceptance gates passed (50%).** The gate for the reported critical application dependency was closed by the supported SDK update and the clean runtime audit. Hosted acceptance gates remain open.
 
-| # | Acceptance gate | Status | Evidence or closure condition |
-| --- | --- | --- | --- |
-| 1 | Baseline and candidate | Verified | Existing draft PR #15 and the release branch comparison. |
-| 2 | Install, build, unit and type checks | Verified | Clean lockfile install, static build, typecheck and 59 application tests. |
-| 3 | PostgreSQL permissions and concurrency | Verified | Existing disposable synthetic PostgreSQL and CI suites. |
-| 4 | Browser fixture rehearsals | Verified | Chromium desktop/mobile and WebKit desktop/iPhone 13 emulation passed capture, validation, mock uploads/reviews, refresh and draft PDF. |
-| 5 | Local scanner runtime and OCR | Verified | Private scanner CI and isolated ClamAV, PDF and OCR tests. |
-| 6 | Protected endpoint session denials | Verified locally | Actual verifier used for anonymous and expired Worker tests. Hosted session denials remain part of gate 12. |
-| 7 | Offline presentation | Verified | Presenter index, deterministic fixture catalog, reports, screenshots and rehearsal media. |
-| 8 | Reachable hosted acceptance with version ID | Open | Root and health return 404. Verify workers.dev registration, Worker and container versions and rate-limit bindings. |
-| 9 | Verified synthetic accounts and populated project | Open | Obtain controlled mailbox aliases, complete OTP sign-in and assign project roles. |
-| 10 | Authenticated storage and malware scanning | Open | Prove private R2 upload, scan and retrieval, hash verification and failed unauthorised reads. |
-| 11 | Live camera and Smart Capture | Open | Exercise supported device capture, correction, source binding and persistence after reauthentication. |
-| 12 | Hosted workflow and permission acceptance | Open | Rehearse sign-in/out, expiry/recovery, outsider and role denials, and application-level final decisions once approved. |
-| 13 | Audit access and operator history | Open | Deliver access logging and operator history, then verify attribution and immutability. |
-| 14 | Live dashboard reconciliation and project exports | Open | Compare live totals to synthetic records and verify supported report downloads. Project exception and CSV exports are open. |
-| 15 | Critical application dependency advisory | Verified | Lockfile uses Better Auth 1.7.29 and runtime audit reports zero. Managed Auth service assurance and build-tool advisories are tracked separately. |
-| 16 | Recovery, live rehearsal and release freeze | Open | Prove isolated recovery, rollback, repeat rehearsal and capture the deployed identifier. |
+The evidence commit for every row is [`4e3095192a5bd79e24057a3b60cc28a2d0d0889d`](https://github.com/langaludidi/-Emalahleni/commit/4e3095192a5bd79e24057a3b60cc28a2d0d0889d). The final handover changes documentation only. No hosted deployment identifier exists in the evidence.
 
-### Owner handover
+| # | Existing acceptance gate | Status | Method and environment | Evidence and remaining action |
+| --- | --- | --- | --- | --- |
+| 1 | Baseline and candidate | PASS | GitHub PR head and local Git tree comparison | Draft PR #15, matching validated application tree. Preserve this tree for deployment. |
+| 2 | Install, build, unit and type checks | PASS | Clean install, typecheck, unit tests and build in GitHub CI | [Aggregate CI](https://github.com/langaludidi/-Emalahleni/actions/runs/47573810197), 59 unit tests. |
+| 3 | PostgreSQL permissions and concurrency | PASS | Disposable PostgreSQL role isolation, revocation, migration and concurrent writes in CI | [PostgreSQL and RLS jobs](https://github.com/langaludidi/-Emalahleni/actions/runs/47573810197). Hosted identity-to-role checks remain in gate 12. |
+| 4 | Browser fixture rehearsals | PASS | Local Chromium desktop/mobile and WebKit desktop/iPhone 13 emulation | Capture, validation, mock uploads/reviews, hard refresh and draft PDF passed. Physical iPhone and hosted services remain open. |
+| 5 | Local scanner runtime and OCR | PASS | Private scanner CI and isolated ClamAV, PDF and OCR tests | [Scanner CI](https://github.com/langaludidi/-Emalahleni/actions/runs/47573814850). Hosted camera, scanner and storage remain in gates 10–11. |
+| 6 | Protected endpoint session denials | PASS | Real token verifier against the local Worker with anonymous and expired sessions | Application suite rejects case, review, export and document operations. Repeat with hosted endpoints under gate 12. |
+| 7 | Offline presentation | PASS | Open the local presenter in Chromium with external browser requests denied, verify chapter navigation and bundled assets, and test archive checksums | Presenter index, fixture forms, labelled recordings and verified local links. Use the runbook for the 15-minute walkthrough. |
+| 8 | Reachable hosted acceptance with version ID | FAIL | Public HTTPS probes against four dedicated Worker routes | HTTP 404 with Cloudflare 1042 on all four. [Dry-run](https://github.com/langaludidi/-Emalahleni/actions/runs/47573810174) proves local configuration. Verify hosted routing, deployment version and bindings in the control plane. |
+| 9 | Verified synthetic accounts and populated project | BLOCKED | Scoped Neon aggregate queries and Auth configuration check | Three Auth identities, zero verified, no Mhlabeni project, zero application/evidence rows. Obtain controlled inbox aliases, verify identities, assign roles and seed fixtures. |
+| 10 | Authenticated storage and malware scanning | BLOCKED | Hosted storage probes; signed-in round trip pending | Storage routes return 404. Prove private R2 upload, recovery, scan, SHA validation and unauthorised download denial. |
+| 11 | Live camera and Smart Capture | BLOCKED | Local OCR and browser fixtures only; hosted physical-device workflow pending | Run iPhone checklist, evidence-linked extraction and confirmation after restoring hosted access. |
+| 12 | Hosted workflow and permission acceptance | BLOCKED | Attempted hosted entry point; authenticated sessions unavailable | Require sign-in/out, expiry/recovery, RLS, revocation, role denials and persistence. Final application return/sign-off also needs an approved workflow. |
+| 13 | Audit access and operator history | FAIL | Source review of audit events and evidence download | Attributed events and SHA/form-version verification exist. Download access logging and an operator timeline are missing. Validate audit protection after implementation. |
+| 14 | Live dashboard reconciliation and project exports | BLOCKED | Local dashboard/preview PDF tests; hosted comparison pending | Compare hosted figures with synthetic PostgreSQL records and test genuine exports. Project assurance/exception and CSV outputs remain delivery gaps. |
+| 15 | Critical application dependency advisory | PASS | Lockfile review and production npm audit of the unchanged application tree | Better Auth 1.7.29 and zero runtime audit findings. Managed server posture and separate tooling advisories remain open. |
+| 16 | Recovery, live rehearsal and release freeze | BLOCKED | Frozen application tree and offline rehearsal; hosted release exercise pending | Prove isolated restore/rollback, repeat from a clean hosted session and record the deployed version. |
 
-1. Provide scoped access from the approved deployment host through its secret store. If the Worker does not exist, the Cloudflare owner can create the dedicated service and grant Worker Editor for it. Grant Workers Containers Write for initial scanner provisioning; validate the token against the identified target before deployment. The configured workers.dev endpoint needs no custom-domain or zone route grants. Existing R2 binding access for deployment uses Worker Editor. Separate operator access is needed only for direct bucket inspection or management. [Cloudflare Worker permissions](https://developers.cloudflare.com/workers/authorization/workers/) · [Cloudflare Containers deployment](https://developers.cloudflare.com/containers/guides/deploy/)
-2. Provide operator-controlled synthetic mailbox aliases via the approved vault for the supported project roles. Complete normal OTP verification and bind only those identities to the isolated project. Ask Neon to confirm the managed server’s advisory disposition and OAuth Proxy posture. Keep credentials and verification codes out of GitHub and chat.
-3. Once live acceptance is reachable, use the single physical iPhone Safari checklist in the runbook and report the result.
+### Consolidated owner handover
+
+1. In Cloudflare account `f887a522ca852a80491c2485853d4363`, inspect the dedicated Worker `vectra-assure-r1-acceptance` and account subdomain `ludidil.workers.dev`. Confirm the Worker exists, the workers.dev route is enabled and the deployment history shows an active version. Inspect the Worker logs and bindings after it responds. A 1042 response cannot distinguish an absent Worker from a disabled route without control-plane access. If absent, have the account owner create the dedicated Worker before granting scoped Worker Editor. Grant Workers Containers Write for the initial `vectra-assure-r1-scanner` rollout. No custom-domain or zone-route write scope is required. [Cloudflare Worker permissions](https://developers.cloudflare.com/workers/authorization/workers/) · [Cloudflare Containers deployment](https://developers.cloudflare.com/containers/guides/deploy/)
+2. Store the scoped token as `CLOUDFLARE_API_TOKEN` in the approved deployment host’s secret store. Verify the token and account mapping without printing its value. Confirm the active version against the evidence commit. Check the private bucket `vectra-assure-r1-evidence-test`, scanner binding, all three isolated rate limits, and the HTTPS origin and JWKS. Keep protected capabilities disabled until the guarded deployment prerequisites are met. Use the existing [guarded R1 deployment procedure](../emalahleni-app/R1_ACCEPTANCE.md).
+3. Provide owner-controlled synthetic mailbox aliases via the approved vault. Complete normal OTP verification, assign existing project roles and validate access and revocation from a separate synthetic project. Ask Neon to confirm managed server advisory disposition and OAuth Proxy posture. Use the runbook’s single physical iPhone checklist after the hosted tests pass.
 
 Estimate after access and vendor decisions are available:
 
