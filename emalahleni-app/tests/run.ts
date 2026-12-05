@@ -12,3 +12,4 @@ import './projects.test.ts';
 import './hash.test.ts';
 import './http.test.ts';
 
+import './protected-api.test.ts';
