@@ -21,6 +21,18 @@ demand(cfg.r2_buckets?.length === 1 && cfg.r2_buckets[0].binding === 'EVIDENCE_B
 demand(cfg.containers?.length === 1 && cfg.containers[0].name === expectedScanner && cfg.containers[0].class_name === 'DocumentScanner', 'Scanner container is not isolated');
 demand(cfg.exports?.DocumentScanner?.container === expectedScanner, 'Scanner export is not isolated');
 demand(cfg.vars?.NEON_AUTH_BASE_URL === expectedAuth && cfg.vars?.NEON_AUTH_JWKS_URL === expectedAuth + '/.well-known/jwks.json', 'Acceptance Neon Auth URLs differ');
+demand(cfg.vars?.ENABLE_API_RATE_LIMITS === 'true', 'API rate limits must remain enabled');
+const rateLimits = [
+  ['API_RATE_LIMITER', '2026110201', 120],
+  ['WRITE_RATE_LIMITER', '2026110202', 30],
+  ['DOCUMENT_RATE_LIMITER', '2026110203', 12],
+];
+demand(cfg.ratelimits?.length === rateLimits.length, 'Expected three isolated rate-limit bindings');
+for (const [name, namespace, limit] of rateLimits) {
+  const binding = cfg.ratelimits.find(entry => entry.name === name);
+  demand(binding?.namespace_id === namespace && binding.simple?.limit === limit &&
+    binding.simple.period === 60, name + ' must use its dedicated acceptance namespace and limits');
+}
 demand(process.env.NEXT_PUBLIC_NEON_AUTH_BASE_URL === expectedAuth, 'NEXT_PUBLIC_NEON_AUTH_BASE_URL must be set to acceptance Auth at build time');
 for (const key of ['ENABLE_CASE_API', 'ENABLE_DOCUMENT_UPLOADS', 'ENABLE_ID_READING']) {
   demand(cfg.vars?.[key] === 'false', key + ' must remain disabled until synthetic acceptance clearance');

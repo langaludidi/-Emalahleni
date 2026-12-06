@@ -1,0 +1,232 @@
+{
+  "project": {
+    "name": "Mhlabeni Beneficiary Verification and Assurance Programme — Demonstration Project",
+    "code": "SYN-MHLABENI"
+  },
+  "scope": "Fictional scenario catalog. Only each record reference and form are application create payload fields. Statuses must be reached through the actual workflow.",
+  "reset": "In the dedicated synthetic project, use a fresh uppercase run suffix for new records. Reuse the exact suffixed reference only in the duplicate test. Do not delete or overwrite shared data.",
+  "records": [
+    {
+      "reference": "SYN-MHL-01",
+      "scenario": "Incomplete registration",
+      "form": {
+        "applicant": {
+          "firstNames": "SYNTHETIC CASE 01",
+          "surname": "MHLABENI SPECIMEN 01",
+          "idNumber": "",
+          "phone": "",
+          "maritalStatus": "SINGLE",
+          "spouseName": "",
+          "disability": false,
+          "disaster": false,
+          "disasterDetails": "",
+          "propertyOwned": false,
+          "propertySold": false
+        },
+        "household": {
+          "incomeSource": "",
+          "dependants": []
+        },
+        "site": {
+          "houseType": "",
+          "houseTypeConfirmed": false,
+          "latitude": null,
+          "longitude": null,
+          "verificationDate": "",
+          "photoParametersConfirmed": false,
+          "recommendation": "",
+          "photoEvidenceId": "",
+          "photoMetadataSha256": "",
+          "photoMetadataSource": ""
+        }
+      },
+      "action": "Draft the application and leave the evidence register empty.",
+      "expected": "Readiness lists missing evidence and fields."
+    },
+    {
+      "reference": "SYN-MHL-02",
+      "scenario": "Duplicate reference",
+      "form": {
+        "applicant": {
+          "firstNames": "SYNTHETIC CASE 02",
+          "surname": "MHLABENI SPECIMEN 02",
+          "idNumber": "",
+          "phone": "",
+          "maritalStatus": "SINGLE",
+          "spouseName": "",
+          "disability": false,
+          "disaster": false,
+          "disasterDetails": "",
+          "propertyOwned": false,
+          "propertySold": false
+        },
+        "household": {
+          "incomeSource": "UNEMPLOYED",
+          "dependants": []
+        },
+        "site": {
+          "houseType": "",
+          "houseTypeConfirmed": false,
+          "latitude": null,
+          "longitude": null,
+          "verificationDate": "",
+          "photoParametersConfirmed": false,
+          "recommendation": "",
+          "photoEvidenceId": "",
+          "photoMetadataSha256": "",
+          "photoMetadataSource": ""
+        }
+      },
+      "action": "Save the draft, then attempt a new draft with the exact same reference in the same project.",
+      "expected": "Duplicate reference is rejected. The original draft remains."
+    },
+    {
+      "reference": "SYN-MHL-03",
+      "scenario": "Evidence awaiting assessment",
+      "form": {
+        "applicant": {
+          "firstNames": "SYNTHETIC CASE 03",
+          "surname": "MHLABENI SPECIMEN 03",
+          "idNumber": "",
+          "phone": "",
+          "maritalStatus": "SINGLE",
+          "spouseName": "",
+          "disability": false,
+          "disaster": false,
+          "disasterDetails": "",
+          "propertyOwned": false,
+          "propertySold": false
+        },
+        "household": {
+          "incomeSource": "UNEMPLOYED",
+          "dependants": []
+        },
+        "site": {
+          "houseType": "",
+          "houseTypeConfirmed": false,
+          "latitude": null,
+          "longitude": null,
+          "verificationDate": "",
+          "photoParametersConfirmed": false,
+          "recommendation": "",
+          "photoEvidenceId": "",
+          "photoMetadataSha256": "",
+          "photoMetadataSource": ""
+        }
+      },
+      "action": "Attach the marked specimen as applicant ID and wait for a clean scan.",
+      "expected": "A clean scan permits review. It does not verify identity."
+    },
+    {
+      "reference": "SYN-MHL-04",
+      "scenario": "Source discrepancy",
+      "form": {
+        "applicant": {
+          "firstNames": "SYNTHETIC CASE 04",
+          "surname": "MHLABENI SPECIMEN 04",
+          "idNumber": "",
+          "phone": "",
+          "maritalStatus": "SINGLE",
+          "spouseName": "",
+          "disability": false,
+          "disaster": false,
+          "disasterDetails": "",
+          "propertyOwned": false,
+          "propertySold": false
+        },
+        "household": {
+          "incomeSource": "UNEMPLOYED",
+          "dependants": []
+        },
+        "site": {
+          "houseType": "",
+          "houseTypeConfirmed": false,
+          "latitude": null,
+          "longitude": null,
+          "verificationDate": "",
+          "photoParametersConfirmed": false,
+          "recommendation": "",
+          "photoEvidenceId": "",
+          "photoMetadataSha256": "",
+          "photoMetadataSource": ""
+        }
+      },
+      "action": "Attach the marked specimen and compare the extracted surname EXAMPLE with the saved surname.",
+      "expected": "Human review is required. The invalid specimen ID remains outstanding."
+    },
+    {
+      "reference": "SYN-MHL-05",
+      "scenario": "Version-bound verification",
+      "form": {
+        "applicant": {
+          "firstNames": "SYNTHETIC CASE 05",
+          "surname": "MHLABENI SPECIMEN 05",
+          "idNumber": "",
+          "phone": "",
+          "maritalStatus": "SINGLE",
+          "spouseName": "",
+          "disability": false,
+          "disaster": false,
+          "disasterDetails": "",
+          "propertyOwned": false,
+          "propertySold": false
+        },
+        "household": {
+          "incomeSource": "UNEMPLOYED",
+          "dependants": []
+        },
+        "site": {
+          "houseType": "",
+          "houseTypeConfirmed": false,
+          "latitude": null,
+          "longitude": null,
+          "verificationDate": "",
+          "photoParametersConfirmed": false,
+          "recommendation": "",
+          "photoEvidenceId": "",
+          "photoMetadataSha256": "",
+          "photoMetadataSource": ""
+        }
+      },
+      "action": "Review a clean marked specimen as assessor, then edit and resave the draft as officer.",
+      "expected": "The review refers to the old form version. Re-review is required."
+    },
+    {
+      "reference": "SYN-MHL-06",
+      "scenario": "Departmental exception",
+      "form": {
+        "applicant": {
+          "firstNames": "SYNTHETIC CASE 06",
+          "surname": "MHLABENI SPECIMEN 06",
+          "idNumber": "",
+          "phone": "",
+          "maritalStatus": "SINGLE",
+          "spouseName": "",
+          "disability": false,
+          "disaster": false,
+          "disasterDetails": "",
+          "propertyOwned": false,
+          "propertySold": false
+        },
+        "household": {
+          "incomeSource": "UNEMPLOYED",
+          "dependants": []
+        },
+        "site": {
+          "houseType": "",
+          "houseTypeConfirmed": false,
+          "latitude": null,
+          "longitude": null,
+          "verificationDate": "",
+          "photoParametersConfirmed": false,
+          "recommendation": "",
+          "photoEvidenceId": "",
+          "photoMetadataSha256": "",
+          "photoMetadataSource": ""
+        }
+      },
+      "action": "As DoHS reviewer, record an exception in an available section with a fictional explanation.",
+      "expected": "The section outcome and reason are recorded without changing final application approval."
+    }
+  ]
+}

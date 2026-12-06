@@ -60,6 +60,11 @@
       }
     }
   ],
+  "ratelimits": [
+    { "name": "API_RATE_LIMITER", "namespace_id": "2026110201", "simple": { "limit": 120, "period": 60 } },
+    { "name": "WRITE_RATE_LIMITER", "namespace_id": "2026110202", "simple": { "limit": 30, "period": 60 } },
+    { "name": "DOCUMENT_RATE_LIMITER", "namespace_id": "2026110203", "simple": { "limit": 12, "period": 60 } }
+  ],
   "vars": {
     "ENABLE_API_RATE_LIMITS": "true",
     "ENABLE_CASE_API": "false",

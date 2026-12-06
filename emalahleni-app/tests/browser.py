@@ -5,8 +5,13 @@ from urllib.request import urlopen
 from playwright.sync_api import sync_playwright, expect
 
 root = Path(__file__).resolve().parents[1]
+engine = os.environ.get('VECTRA_BROWSER_ENGINE', 'chromium')
+if engine not in ('chromium', 'webkit'):
+    raise ValueError('VECTRA_BROWSER_ENGINE must be chromium or webkit')
 review = root / 'review'
-review.mkdir(exist_ok=True)
+if engine == 'webkit':
+    review /= 'webkit'
+review.mkdir(exist_ok=True, parents=True)
 env = {**os.environ, 'XDG_CONFIG_HOME': '/tmp/emalahleni-browser-config', 'WRANGLER_LOG_PATH': '/tmp/emalahleni-browser-worker.log'}
 log = open('/tmp/emalahleni-browser-server.log', 'w')
 # These browser journeys stub document-service HTTP responses. Keep their local
@@ -32,10 +37,17 @@ try:
             time.sleep(0.5)
     else: raise RuntimeError('Worker did not become ready')
     with sync_playwright() as p:
-        executable = os.environ.get('CHROMIUM_PATH') or shutil.which('chromium')
-        browser = p.chromium.launch(**({'executable_path':executable} if executable else {}), headless=True, args=['--no-sandbox'])
+        if engine == 'webkit':
+            browser = p.webkit.launch(headless=True)
+        else:
+            executable = os.environ.get('CHROMIUM_PATH') or shutil.which('chromium')
+            browser = p.chromium.launch(**({'executable_path':executable} if executable else {}), headless=True, args=['--no-sandbox'])
         for width, height, label in [(1440, 1000, 'desktop'), (390, 844, 'mobile')]:
-            page = browser.new_page(viewport={'width': width, 'height': height})
+            context_options = {'viewport': {'width': width, 'height': height}}
+            if engine == 'webkit' and label == 'mobile':
+                context_options = {key: value for key, value in p.devices['iPhone 13'].items()
+                                   if key != 'default_browser_type'}
+            page = browser.new_page(**context_options)
             errors = []
             page.on('pageerror', lambda error: errors.append(str(error)))
             initial_sessions = []
@@ -959,7 +971,7 @@ try:
             assert page.get_by_label('Password', exact=True).input_value() == ''
             assert not errors, errors
             page.close()
-            print(label + ': preview/PDF, mocked Auth, capture/navigation, evidence upload states, ID reading availability/failure, review-before-apply, selective replacement, saved ID details, pending assessor review and no overflow/script errors passed.', flush=True)
+            print(engine + ' ' + label + ': preview/PDF, mocked Auth, capture/navigation, evidence upload states, ID reading availability/failure, review-before-apply, selective replacement, saved ID details, pending assessor review and no overflow/script errors passed.', flush=True)
         browser.close()
 finally:
     server.terminate()
