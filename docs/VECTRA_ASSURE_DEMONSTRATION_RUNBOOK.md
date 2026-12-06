@@ -27,7 +27,7 @@ The interactive acceptance endpoint returns HTTP 404 with Cloudflare error 1042.
 | 11:00–13:00 | Reopen the case and current decisions. Reconcile the dashboard with the case and export a draft verification PDF. | The draft report carries the rule version and open actions. Use the offline project assurance and exception handouts to discuss future management reports. A user-facing audit timeline and document-access log are still delivery gaps. |
 | 13:00–15:00 | Summarise the controlled pilot proposal and invite questions. | Start with an isolated synthetic project and a small group of officers, assessors and municipal reviewers. Advance only when Auth security, live acceptance, audit access and recovery gates pass. Real beneficiary processing requires separate approvals. |
 
-Open the offline pack’s `START_HERE.html` if the hosted service is unavailable. In offline mode, read the same sequence using the screenshots, specimen and reports. The browser recordings use mocked Auth and application service responses. Show application decisions or dashboard counts only as fixture examples.
+Use the offline pack as the primary presentation until hosted acceptance passes. Extract the ZIP, open `START_HERE.html` from the extracted folder, and rehearse with internet disconnected. Use the same sequence with the supplied screenshots, specimen and reports. Browser recordings use mocked Auth and application services. Present dashboard counts and reviewer decisions as fictional fixture examples.
 
 ## Synthetic project and rehearsal cases
 
@@ -71,24 +71,39 @@ For service failure, retain the deployment ID and fixed error codes. Freeze writ
 | Fictional identity specimen PDF | Use to explain document handling. Its identity number is deliberately invalid. |
 | Sample project assurance and exception PDFs | Offline handouts based on the runbook scenarios. |
 
-## One physical iPhone Safari rehearsal
+## Scanner, Smart Capture and reporting boundaries
 
-Run once after the hosted checklist passes. Use a supported iPhone in a new Safari private tab.
+| Capability | What the presenter can show | What remains open |
+| --- | --- | --- |
+| Scanner and evidence | The application accepts a single PDF, JPEG or PNG up to 5 MB per upload. The backend validates the file, links it to the case and quarantines it pending a clean malware verdict. The clean evidence register offers an authenticated download. | The current upload control is a native file picker. Camera options depend on the device. In-app framing, crop, rotation, multipage capture and scanner-to-PDF creation are outside the current workflow. Open downloaded evidence in the device viewer. Hosted storage and physical-device checks are pending. |
+| Upload recovery | If upload completion is uncertain, refresh the evidence register first. Retry a scan only for an existing eligible pending record. The interface guides the operator to check the register before submitting again. | Byte-level resumption and interrupted-upload recovery on a hosted physical device have not been verified. |
+| Smart Capture | A private Tesseract scanner reads labelled applicant ID evidence. The server can rasterise a source PDF of up to two pages. It maps applicant name and ID fields and returns validation warnings. The operator corrects or selects fields and confirms before applying. The source evidence ID, SHA and observed time link the proposal to its file. A successful read records an attributed event without putting extracted identity values in audit metadata. | The operator chooses document purpose. Generic classification and scored confidence are outside the current extraction workflow. The presentation recording uses a deterministic mock proposal. |
+| Reports and audit | Show the application-generated synthetic preview PDF. The app supports a draft verification summary and case evidence pack. The evidence register and stored case version explain which document or departmental decision applies. | Sample project assurance and exception PDFs are illustrative. Project-wide PDF/CSV exports and an operator audit timeline are delivery gaps. Verify live totals and database audit rows before showing any hosted results. |
 
-1. Open the acceptance Worker and sign in as the synthetic officer. Confirm the dashboard, then create and reopen a fresh synthetic draft after a hard refresh.
-2. Upload the supplied fictional specimen from Files and exercise camera capture only if the application offers it. Confirm reviewer handoff, evidence preview and PDF download into Files.
-3. Sign out, refresh and confirm protected data is inaccessible. Report the iOS version, which steps passed, and any visible error code. Keep passwords, OTPs and beneficiary data out of screenshots and messages.
+## Owner-assisted physical iPhone Safari scanner check
+
+Run after the Worker, private scanner and synthetic sign-in are available. Use a supported iPhone with Safari. Save the marked synthetic PDF in Files and save a JPEG of the same printed specimen if you plan to test a camera image.
+
+1. Open a new Safari private tab. Sign in as the synthetic officer, create a unique `SYN-MHL-LIVE-<RUN>` draft and reopen it after a hard refresh. Open the evidence workspace and run **Check document service**.
+2. In **Upload evidence**, choose applicant ID as document purpose, select the PDF from Files, and tap **Upload and scan**. Confirm that the evidence register changes to a clean result and still requires assessor review. Download it into Files and open it in the device viewer.
+3. Use a separate draft for the camera-image check. If Safari offers a camera option in the file picker, photograph the printed specimen and submit only a supported format. Otherwise use the prepared JPEG and record that direct picker camera capture was unavailable. Do not claim an in-app camera, crop, rotation or multipage capture capability.
+4. Use **Read ID details** on a clean specimen. Review warnings and source-linked suggestions. Confirm only the intended fields, save, and verify the case and evidence after refresh. Leave the deliberately invalid identity number outstanding.
+5. On a separate synthetic draft, interrupt the connection during a second upload and reconnect. Refresh the register before repeating a submission. Record whether a pending entry exists, whether **Retry scan** is offered and how recovery ends. Confirm the uncertain upload is not presented as a completed clean scan.
+6. Sign out and refresh. Confirm that a bookmarked protected case and evidence URL do not reveal content in a new private tab. Record iPhone model, iOS version, pass/fail/blocked per step, and any fixed error code. Omit OTPs, passwords, signed URLs and all personal data.
 
 ## Final-day checkpoints
 
 | SAST | Control point | Recorded evidence or disposition |
 | --- | --- | --- |
-| 03:00 | Cloudflare and Neon access | No scoped Cloudflare identity in this runtime. Isolated Neon Auth had zero verified synthetic identities. |
-| 07:00 | Endpoint decision | Four public routes returned 404/1042 on the last probe. Escalate Worker and route ownership. |
-| 10:00 | Auth and critical dependency | Patched application SDK and zero production audit findings. Hosted sign-in and managed Auth version unverified. |
-| 13:00 | Assurance lifecycle | Local fixture evidence available. Live lifecycle blocked. Final application approval remains out of the demonstrated scope. |
-| 16:00 | Scanner, reporting and security | Scanner CI and Chromium/WebKit fixtures passed. Physical camera, hosted R2 and live reconciliation remain open. |
-| 19:00 | Rehearsal | Use the offline presenter and local files. Play the labelled recording and open the preview PDF before presenting. |
-| 21:00 | Acceptance and freeze | Retain the validated application tree on draft PR #15. Use the offline GO decision if the hosted gates are still open. |
+| 09:00 | Cloudflare and Neon access | Confirm the scoped owner handover and verified synthetic identity status. |
+| 10:00 | Hosted recovery decision | Resolve Worker ownership and route registration before enabling case service. Keep the hosted gate failed while the acceptance URL returns 404/1042. |
+| 11:00 | Critical advisory | Confirm the application dependency fix and record the managed Auth and development-tool residual findings. |
+| 12:00 | Authenticated workflow | Run a clean-session synthetic lifecycle, or record the live blocker. Scope reviewer decisions to supported evidence and departmental outcomes. |
+| 14:00 | Scanner and Smart Capture | Confirm scanner CI, run the physical-device checklist if possible, and identify which media is mocked. |
+| 15:00 | Reporting and evidence | Reconcile hosted totals only when synthetic records are available. Label the fixture preview and illustrative report handouts. |
+| 16:00 | Security and browser checks | Review security evidence, Chromium/WebKit fixture results and the outstanding physical-device/hosted checks. |
+| 17:00 | Presentation decision | Retain separate live, offline, pilot, production and real-data decisions. |
+| 19:00 | Final rehearsal | Open the extracted offline presenter, play the labelled recording, open the preview and sample PDFs, and rehearse transitions. |
+| 21:00 | Release freeze | Record the validated commit. Retain the offline package and final decisions if hosted gates remain open. |
 
-This is the checkpoint evidence snapshot. The listed times are deadlines, rather than assertions that a check ran at that time.
+The times are checkpoint deadlines. Record completion separately as evidence becomes available.
